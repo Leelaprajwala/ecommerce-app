@@ -4,8 +4,8 @@ import "./App.css";
 function App() {
   const products = [
     { id: 1, name: "Laptop", price: 50000 },
-    { id: 2, name: "Phone", price: 20000 },
-    { id: 3, name: "Headphones", price: 3000 },
+    { id: 2, name: "Mobile", price: 20000 },
+    { id: 3, name: "Watch", price: 3000 },
   ];
 
   const [cart, setCart] = useState([]);
@@ -13,13 +13,6 @@ function App() {
   const addToCart = (product) => {
     setCart([...cart, product]);
   };
-
-  const removeFromCart = (index) => {
-    const updatedCart = cart.filter((_, i) => i !== index);
-    setCart(updatedCart);
-  };
-
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
 
   return (
     <div className="container">
@@ -47,14 +40,8 @@ function App() {
           <p>
             {item.name} - ₹{item.price}
           </p>
-
-          <button onClick={() => removeFromCart(index)}>
-            Remove
-          </button>
         </div>
       ))}
-
-      <h3>Total: ₹{total}</h3>
 
       <button>Checkout</button>
     </div>
